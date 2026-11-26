@@ -6,15 +6,16 @@ from sjf import sjf
 from priority import priority_scheduling
 from round_robin import round_robin
 from calculations import display_results
+from priority_preemptive import priority_preemptive
 
 
 def choose_algorithm(processes):
 
-    print("\nChoose a CPU Scheduling Algorithm:")
     print("1. FCFS")
     print("2. SJF")
-    print("3. Priority Scheduling")
-    print("4. Round Robin")
+    print("3. Priority Scheduling (Non-preemptive)")
+    print("4. Round Robin (Preemptive)")
+    print("5. Priority Scheduling (Preemptive)")
 
     choice = input("\nYour choice: ")
 
@@ -30,6 +31,9 @@ def choose_algorithm(processes):
     elif choice == "4":
         quantum = int(input("Enter Time Quantum: "))
         results = round_robin(processes, quantum)
+
+    elif choice == "5":
+        results = priority_preemptive(processes)
 
     else:
         print("Invalid choice!")
